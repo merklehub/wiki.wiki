@@ -5,7 +5,7 @@
 Ordered by recommended sequence of reading. (From simple overviews to more details)
 
 - [High Level Overview of EVM](https://hackernoon.com/getting-deep-into-evm-how-ethereum-works-backstage-ac7efa1f0015) A good starting point for anyone with no prior knowledge of EVM 
-- [EVM Illustrated](https://takenobu-hs.github.io/downloads/ethereum_evm_illustrated.pdf)
+- [EVM Illustrated](https://takenobu-hs.github.io/downloads/ethereum_evm_illustrated.pdf) If you like the illustration 'High Level Overview of EVM'. Quick read.
 - [Beigepaper](https://github.com/chronaeon/beigepaper/blob/master/beigepaper.pdf) A summarized version of EVM specs that should be easier to read. 
 - [Yellow Paper](https://ethereum.github.io/yellowpaper/paper.pdf) Official specs of EVM 
   - [RLP introduction](https://github.com/ethereum/wiki/wiki/RLP) A detailed intro of RLP 
@@ -264,7 +264,43 @@ Would highly suggest to trace the source code for a more complete picture.
 
 There are multiple occassions where the `Ethcore::Client` will be invoked. 
 
-![evm-dev-evm-invoke](assets/evm-dev-evm-invoke.svg)
+```mermaid
+%% Example of sequence diagram
+  sequenceDiagram
+    participant PC as Parity::Client
+    participant EC as Ethcore::Client
+    participant Ex as Ethcore::Executive
+    participant CCE as CallCreateExecutive
+    participant EVM as EVM-Exec-Trait
+    activate PC
+    PC->PC: MODIFY_STATE:add_balance()
+    PC->>+EC: call_contract()
+    EC->EC: call()
+    EC->>+Ex: new
+    activate Ex
+    Ex->Ex: transact_virtual()
+    Ex->Ex: transact()
+    Ex->Ex: create()/call()
+    Ex->>+CCE: new_create_raw()/new_call_raw()
+    activate CCE
+    CCE->CCE: consume()
+    loop more to exec
+        CCE->CCE: exec()
+        CCE->>+EVM: exec()
+        activate EVM
+        EVM->EVM: step_inner()
+        EVM-->>CCE: ExecTrapResult<GasLeft>
+        deactivate EVM
+    end
+    CCE-->>Ex: FinalizationResult
+    deactivate CCE
+    Ex->Ex: finalize()
+    Ex-->>EC: Result<Executed>
+    deactivate Ex
+    EC-->>PC: Result<Bytes>
+    
+```
+
 
 
 

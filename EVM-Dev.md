@@ -5,6 +5,7 @@
 Ordered by recommended sequence of reading. (From simple overviews to more details)
 
 - [High Level Overview of EVM](https://hackernoon.com/getting-deep-into-evm-how-ethereum-works-backstage-ac7efa1f0015) A good starting point for anyone with no prior knowledge of EVM 
+- [EVM Illustrated](https://takenobu-hs.github.io/downloads/ethereum_evm_illustrated.pdf)
 - [Beigepaper](https://github.com/chronaeon/beigepaper/blob/master/beigepaper.pdf) A summarized version of EVM specs that should be easier to read. 
 - [Yellow Paper](https://ethereum.github.io/yellowpaper/paper.pdf) Official specs of EVM 
   - [RLP introduction](https://github.com/ethereum/wiki/wiki/RLP) A detailed intro of RLP 

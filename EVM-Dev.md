@@ -1,4 +1,22 @@
-# EVM Dev Notes 
+<!--ts-->
+      * [Awesome List:](#awesome-list)
+      * [Parity(Ethcore) Overview](#parityethcore-overview)
+         * [Overview](#overview)
+         * [Major Modules](#major-modules)
+            * [Client (@ethcore/src/client)](#client-ethcoresrcclient)
+            * [State(@ethcore/src/state/mod.rs)](#stateethcoresrcstatemodrs)
+            * [Executive(@ethcore/src/executive.rs)](#executiveethcoresrcexecutivers)
+            * [VM (@ethcore/vm/src/lib.rs)](#vm-ethcorevmsrclibrs)
+            * [Externalities(@ethcore/src/externalities.rs)](#externalitiesethcoresrcexternalitiesrs)
+            * [EVM(@ethcore/evm)](#evmethcoreevm)
+         * [Flow:](#flow)
+         * [WASM](#wasm)
+
+<!-- Added by: xuchen, at:  -->
+
+<!--te-->
+
+
 
 ## Awesome List: 
 

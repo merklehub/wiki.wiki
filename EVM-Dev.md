@@ -263,43 +263,7 @@ Would highly suggest to trace the source code for a more complete picture.
 
 There are multiple occassions where the `Ethcore::Client` will be invoked. 
 
-```mermaid
-%% Example of sequence diagram
-  sequenceDiagram
-    participant PC as Parity::Client
-    participant EC as Ethcore::Client
-    participant Ex as Ethcore::Executive
-    participant CCE as CallCreateExecutive
-    participant EVM as EVM-Exec-Trait
-    activate PC
-    PC->PC: MODIFY_STATE:add_balance()
-    PC->>+EC: call_contract()
-    EC->EC: call()
-    EC->>+Ex: new
-    activate Ex
-    Ex->Ex: transact_virtual()
-    Ex->Ex: transact()
-    Ex->Ex: create()/call()
-    Ex->>+CCE: new_create_raw()/new_call_raw()
-    activate CCE
-    CCE->CCE: consume()
-    loop more to exec
-        CCE->CCE: exec()
-        CCE->>+EVM: exec()
-        activate EVM
-        EVM->EVM: step_inner()
-        EVM-->>CCE: ExecTrapResult<GasLeft>
-        deactivate EVM
-    end
-    CCE-->>Ex: FinalizationResult
-    deactivate CCE
-    Ex->Ex: finalize()
-    Ex-->>EC: Result<Executed>
-    deactivate Ex
-    EC-->>PC: Result<Bytes>
-    
-```
-
+![evm-dev-evm-invoke](assets/evm-dev-evm-invoke.svg)
 
 
 

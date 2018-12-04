@@ -14,6 +14,51 @@
 
 [Why eWASM Video by Alex Beregszaszi](https://www.youtube.com/watch?v=gJLVTG7uI5o)
 
+Tools:
+https://wasdk.github.io/WasmFiddle/
+
+https://webassembly.studio/
+### C++
+```cpp
+int factorial(int n) {
+  if (n == 0)
+    return 1;
+  else
+    return n * factorial(n-1);
+}
+```
+### Binary Format
+```
+20 00
+42 00
+51
+04 7e
+42 01
+05
+20 00
+20 00
+42 01
+7d
+10 00
+7e
+0b
+```
+### Text Format (s-expression)
+```lisp
+get_local 0
+i64.const 0
+i64.eq
+if i64
+    i64.const 1
+else
+    get_local 0
+    get_local 0
+    i64.const 1
+    i64.sub
+    call 0
+    i64.mul
+end
+```
 
 # WebAssembly Notes
 (WASM)

@@ -36,7 +36,10 @@ instance.exports.add(3, 5)
 
 ![Compiling](https://2r4s9p1yi1fa2jd7j43zph8r-wpengine.netdna-ssl.com/files/2017/02/04-03-toolchain07.png)
 
-[推荐-->Annotated bytecode](https://rsms.me/wasm-intro)
+[推荐-->Annotated WASM code](https://rsms.me/wasm-intro)
+
+![Anatomy of Module](https://rsms.me/res/wasm/overview.svg)
+
 ## Overview
 WebAssembly Quick Introduction:
 - Basics

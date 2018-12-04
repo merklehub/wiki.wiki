@@ -61,7 +61,7 @@ else
     i64.mul
 end
 ```
-[More on text format](https://www.youtube.com/watch?v=CfdmzVos1Fs) 
+[推荐-->More on text format](https://www.youtube.com/watch?v=CfdmzVos1Fs) 
 
 # WebAssembly Notes
 (WASM)

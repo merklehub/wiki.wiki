@@ -7,10 +7,10 @@
 [eWASM Intro](https://github.com/ethereum/wiki/wiki/EWasm-compendium)
 
 
-WebAssembly Notes
+# WebAssembly Notes
 (WASM)
 
-Overview
+## Overview
 WebAssembly Quick Introduction:
 Basics
 Tutorials

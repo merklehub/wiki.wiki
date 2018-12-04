@@ -34,6 +34,8 @@ instance.exports.add(3, 5)
 ```
 [推荐-->Working with Modules](https://hacks.mozilla.org/2017/02/creating-and-working-with-webassembly-modules/)
 
+![Compiling](https://2r4s9p1yi1fa2jd7j43zph8r-wpengine.netdna-ssl.com/files/2017/02/04-03-toolchain07.png)
+
 [推荐-->Annotated bytecode](https://rsms.me/wasm-intro)
 ## Overview
 WebAssembly Quick Introduction:

@@ -45,7 +45,7 @@ int factorial(int n) {
 7e
 0b
 ```
-### Text Format (s-expression)
+### Text Format (s-expression WAT (WebAssembly Text-format))
 ```lisp
 get_local 0
 i64.const 0

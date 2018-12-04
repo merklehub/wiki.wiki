@@ -2,7 +2,7 @@
 
 [Awesome WebAssembly](https://github.com/mbasso/awesome-wasm/blob/master/README.md)
 
-[看这篇就好，Google翻译一下](https://blockchain.gunosy.io/entry/2018/06/20/155726#%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB)
+[-->看这篇就好，Google翻译一下](https://blockchain.gunosy.io/entry/2018/06/20/155726#%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB)
 
 [eWASM EIP / EVM 2.0](https://github.com/ethereum/EIPs/issues/48)
 

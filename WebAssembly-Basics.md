@@ -29,7 +29,7 @@ instance = new WebAssembly.Instance(module)
 instance.exports.add(3, 5)
 ```
 [推荐-->Working with WASM](https://hacks.mozilla.org/2017/02/creating-and-working-with-webassembly-modules/)
-
+[推荐-->Annotated bytecode](https://rsms.me/wasm-intro)
 ## Overview
 WebAssembly Quick Introduction:
 - Basics

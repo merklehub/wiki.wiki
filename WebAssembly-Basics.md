@@ -176,6 +176,7 @@ It is implemented as a WebAssembly Module, imported in eWASM and used.
 
 Specifically, there are getBalance to get the balance of a specific account in Ethereum, call to send a message to your account, and so on. Although 
 these processes were originally implemented as instructions of EVM 1, there is no such instruction naturally in WASM, so it is a specification to import as a module.
+[official design doc on EEI](https://github.com/ewasm/design/blob/master/eth_interface.md)
 
 ### System Contract
 It is a contract used by eWASM VM. 

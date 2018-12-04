@@ -44,6 +44,7 @@ https://atlas.mindmup.com/qiaoliang/webassembly/index.html
 
 https://webassembly.org
 https://github.com/sunfishcode/wasm-reference-manual
+https://nulab-inc.com/ja/blog/nulab/basic-webassembly-begginer/
 https://github.com/mbasso/awesome-wasm
 https://github.com/chai2010/awesome-wasm-zh
 https://atlas.mindmup.com/qiaoliang/webassembly/index.html

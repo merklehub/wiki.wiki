@@ -28,6 +28,7 @@ module = new WebAssembly.Module(Uint8Array.from(code))
 instance = new WebAssembly.Instance(module)
 instance.exports.add(3, 5)
 ```
+[Working with WASM](https://hacks.mozilla.org/2017/02/creating-and-working-with-webassembly-modules/)
 
 ## Overview
 WebAssembly Quick Introduction:

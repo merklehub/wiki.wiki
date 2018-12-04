@@ -12,6 +12,8 @@
 
 [eWASM Intro](https://github.com/ethereum/wiki/wiki/EWasm-compendium)
 
+[Why eWASM Video by Alex Beregszaszi] (https://www.youtube.com/watch?v=gJLVTG7uI5o)
+
 
 # WebAssembly Notes
 (WASM)

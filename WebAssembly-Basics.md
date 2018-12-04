@@ -162,6 +162,35 @@ https://github.com/ewasm/design
 - great ecosystem
 - extensible(run evm in browser, easy to add opcode without hard fork)
 
+### Contracts at eWASM:
+Although contracts will be written in WASM, it is necessary to apply some constraints to use with Ethereum, and it is necessary to satisfy the following specifications.
+Do not use floating point
+Imported only the module of Ethereum Environment Interface 
+export two symbols, main and memory
+- main: Functions executed by the VM
+- memory: Memory space written by the EEI module
+
+### Ethereum Environment Interface (EEI):
+EEI is an API for eWASM contracts to access Ethereum. 
+It is implemented as a WebAssembly Module, imported in eWASM and used. 
+
+Specifically, there are getBalance to get the balance of a specific account in Ethereum, call to send a message to your account, and so on. Although 
+these processes were originally implemented as instructions of EVM 1, there is no such instruction naturally in WASM, so it is a specification to import as a module.
+
+### System Contract
+It is a contract used by eWASM VM. 
+Like precompiles in EVM1, eg. ECRECOVER, SHA256
+
+#### Sentinel Contract
+When deploying a contract, the VM calls it and does the following:
+1 Check if the code is in the specification of eWASM
+2 Insert gas calculation logic
+3 Preamble to prepare for deployment preparation OK
+
+#### EVM Transcompiler
+Transfer the bytecode of EVM 1 to eWASM.
+The VM calls if EVM 1 is not supported.
+With this System Contract, if you support future clients only eWASM, you can also contract existing EVM code
 
 ### EVM-C: Portable API for Ethereum Virtual Machines
 https://www.youtube.com/watch?v=fps6cSoJxpQ&t=7s

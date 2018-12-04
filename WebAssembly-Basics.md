@@ -72,17 +72,19 @@ http://takenobu-hs.github.io/downloads/ethereum_evm_illustrated.pdf
 https://github.com/ewasm/design
 
 ### EVM 1.0 Can be better:
-256 bit stack item, choice with great compromise
-EVM's own high-level instructions, hard to compile from a general language
-Calculate gas at runtime, slow
+- 256 bit stack item, choice with great compromise
+- EVM's own high-level instructions, hard to compile from a general language
+- Calculate gas at runtime, slow
 
 ### WASM is great:
-Fast, great ecosystem, extensible(run evm in browser, easy to add opcode without hard fork)
+- Fast
+- great ecosystem
+- extensible(run evm in browser, easy to add opcode without hard fork)
 
-EVM-C: Portable API for Ethereum Virtual Machines
-https://www.youtube.com/watch?v=fps6cSoJxpQ&t=7s
 
 ### EVM-C: Portable API for Ethereum Virtual Machines
+https://www.youtube.com/watch?v=fps6cSoJxpQ&t=7s
+
 1. What it is 
 - EVM is the Ethereum Virtual Machine. It's the core of Ethereum
 - Geth, Parity, cpp-ethereum.. etc, all the Ethereum Client all have EVMs embedded

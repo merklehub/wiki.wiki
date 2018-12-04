@@ -2,6 +2,10 @@
 
 [Awesome WebAssembly](https://github.com/mbasso/awesome-wasm/blob/master/README.md)
 
+[Best Doc](https://developer.mozilla.org/en-US/docs/WebAssembly/Understanding_the_text_format)
+
+[Official Doc(no good)](http://webassembly.org)
+
 [-->看这篇就好，Google翻译一下](https://blockchain.gunosy.io/entry/2018/06/20/155726#%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB)
 
 [eWASM EIP / EVM 2.0](https://github.com/ethereum/EIPs/issues/48)
@@ -53,10 +57,6 @@ https://nulab-inc.com/ja/blog/nulab/basic-webassembly-begginer/
 https://github.com/mbasso/awesome-wasm
 https://github.com/chai2010/awesome-wasm-zh
 https://atlas.mindmup.com/qiaoliang/webassembly/index.html
-https://webassembly.org
-https://github.com/sunfishcode/wasm-reference-manual
-https://github.com/mbasso/awesome-wasm
-https://github.com/chai2010/awesome-wasm-zh
 
 
 ### WebAssembly Tutorials

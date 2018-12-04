@@ -40,11 +40,11 @@ WebAssembly and Ethereum:
 
 ### Basics
 
-“WASM is a binary that you can run with a web browser.”
-“Fast”
-“C / C ++ / Rust etc can be compiled from various languages ​​(because there is a WASM backend in LLVM).”
-https://atlas.mindmup.com/qiaoliang/webassembly/index.html
+- “WASM is a binary that you can run with a web browser.”
+- “Fast”
+- “C / C ++ / Rust etc can be compiled from various languages ​​(because there is a WASM backend in LLVM).”
 
+https://atlas.mindmup.com/qiaoliang/webassembly/index.html
 https://webassembly.org
 https://github.com/sunfishcode/wasm-reference-manual
 https://nulab-inc.com/ja/blog/nulab/basic-webassembly-begginer/

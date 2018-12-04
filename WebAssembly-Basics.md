@@ -198,6 +198,8 @@ With this System Contract, if you support future clients only eWASM, you can als
 ### EVM-C: Portable API for Ethereum Virtual Machines
 https://www.youtube.com/watch?v=fps6cSoJxpQ&t=7s
 
+![EVM-C](https://cdn-ak.f.st-hatena.com/images/fotolife/n/nrryuya/20180615/20180615211916.png)
+
 1. What it is 
 - EVM is the Ethereum Virtual Machine. It's the core of Ethereum
 - Geth, Parity, cpp-ethereum.. etc, all the Ethereum Client all have EVMs embedded

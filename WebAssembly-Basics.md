@@ -12,14 +12,14 @@
 
 ## Overview
 WebAssembly Quick Introduction:
-Basics
-Tutorials
+- Basics
+- Tutorials
+
 WebAssembly and Ethereum:
-Parity WASM
-eWASM (EVM 2.0)
+- Parity WASM
+- eWASM (EVM 2.0)
 
-Basics
-
+### Basics
 
 “WASM is a binary that you can run with a web browser.”
 “Fast”
@@ -30,19 +30,14 @@ https://webassembly.org
 https://github.com/sunfishcode/wasm-reference-manual
 https://github.com/mbasso/awesome-wasm
 https://github.com/chai2010/awesome-wasm-zh
-
-
-Basics
-
 https://atlas.mindmup.com/qiaoliang/webassembly/index.html
-
 https://webassembly.org
 https://github.com/sunfishcode/wasm-reference-manual
 https://github.com/mbasso/awesome-wasm
 https://github.com/chai2010/awesome-wasm-zh
 
 
-WebAssembly Tutorials
+### WebAssembly Tutorials
 C/C++/Rust/Golang -> .wasm
 Load and invoke in JS
 https://medium.freecodecamp.org/get-started-with-webassembly-using-only-14-lines-of-javascript-b37b6aaca1e4
@@ -54,19 +49,19 @@ https://rustwasm.github.io/book
 
 https://rustwasm.github.io/book
 
-Other WASM VM/Engine
+### Other WASM VM/Engine
 “The execution environment of WASM is called the WASM engine, which is a 32 or 64 bit stack machine.”
 Parity wasmi: https://github.com/paritytech/wasmi
 Wasm in Go: https://github.com/go-interpreter/wagon (for Geth)
 Wasm in Cpp: https://github.com/ewasm/hera (for cpp-ethereum)
 PR for Geth support: https://github.com/ethereum/go-ethereum/pull/16957
 
-Parity WASM
+###  Parity WASM
 https://github.com/paritytech/pwasm-tutorial
 Running Rust Contracts on Kovan with WASM https://www.youtube.com/watch?v=Adcn-L59LRs
 
 
-eWASM(EVM 2.0)
+###  eWASM(EVM 2.0)
 In short, Ethereum's Smart Contract execution mechanism is changed from：
 “ a mechanism that executes the EVM code by EVM”
 ==>
@@ -75,8 +70,6 @@ Because WASM is backed by pros from Google, Mozilla, Microsoft.. EVM is more ama
 https://blockchain.gunosy.io/entry/2018/06/20/155726#%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB
 http://takenobu-hs.github.io/downloads/ethereum_evm_illustrated.pdf
 
-
-eWASM(EVM 2.0)
 https://github.com/ewasm/design
 EVM 1.0 Can be better:
 256 bit stack item, choice with great compromise
@@ -85,18 +78,10 @@ Calculate gas at runtime, slow
 WASM is great:
 Fast, great ecosystem, extensible(run evm in browser, easy to add opcode without hard fork)
 
-
-eWASM(EVM 2.0)
 EVM-C: Portable API for Ethereum Virtual Machines
 https://www.youtube.com/watch?v=fps6cSoJxpQ&t=7s
 
-
-
-
-
-
-eWASM(EVM 2.0)
-EVM-C: Portable API for Ethereum Virtual Machines
+### EVM-C: Portable API for Ethereum Virtual Machines
 1. What it is 
 - EVM is the Ethereum Virtual Machine. It's the core of Ethereum
 - Geth, Parity, cpp-ethereum.. etc, all the Ethereum Client all have EVMs embedded
@@ -104,26 +89,15 @@ EVM-C: Portable API for Ethereum Virtual Machines
 
 ethereum/evmc: EVMC – Ethereum Client-VM Connector API: https://github.com/ethereum/evmc
 
-
-eWASM(EVM 2.0)
-EVM-C: Portable API for Ethereum Virtual Machines
 2. How ?
 - EVM-C is a C API
 - C is portable, accessible from many programming language
 
-
-
-eWASM(EVM 2.0)
-EVM-C: Portable API for Ethereum Virtual Machines
 3. Why ?
 - Polymorphic interface (deciding EVM at runtime, rather than compile time)
 - Composing different EVMs behind a clean EVM API (take the better part of different EVMs implemented in different language)﻿
 
-
-
-
-eWASM(EVM 2.0)
-Interface & Class Design:
+### Interface & Class Design:
 1. Ethereum Client Side
 - "Context": Used to provide EVM information at runtime
 - get_balance(), get_storage(), set_storage(), call...

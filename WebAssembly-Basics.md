@@ -105,7 +105,7 @@ https://github.com/ewasm/design
 	}
 ```
 ### WASM is great:
-- Fast
+- Fast [why](https://hacks.mozilla.org/2017/02/what-makes-webassembly-fast/)
 - great ecosystem
 - extensible(run evm in browser, easy to add opcode without hard fork)
 

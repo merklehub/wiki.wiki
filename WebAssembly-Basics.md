@@ -77,7 +77,12 @@ https://github.com/ewasm/design
 - 256 bit stack item, choice with great compromise
 - EVM's own high-level instructions, hard to compile from a general language
 - Calculate gas at runtime, slow
-
+```golang
+		cost, err = operation.gasCost(in.gasTable, in.evm, contract, stack, mem, memorySize)
+		if err != nil || !contract.UseGas(cost) {
+			return nil, ErrOutOfGas
+		}
+```
 ### WASM is great:
 - Fast
 - great ecosystem

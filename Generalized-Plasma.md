@@ -48,3 +48,8 @@ of reverting `lastConsumedInEntryIndex` in the mainchain contract).
 
 ## Challenge:
 - Anyone on side chain can initiate a challenge
+
+### Resources:
+- [Why is EVM-on-Plasma hard?](https://medium.com/@kelvinfichter/why-is-evm-on-plasma-hard-bf2d99c48df7)
+- Plasma EVM 2.0: state-enforceable construction
+- Plasma Leap - a State-Enabled Computing Model for Plasma

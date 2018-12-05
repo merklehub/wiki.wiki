@@ -56,5 +56,6 @@ of reverting `lastConsumedInEntryIndex` in the mainchain contract).
 - [Introducing TxVM, the transaction virtual machine](https://blog.chain.com/introducing-txvm-the-transaction-virtual-machine-5e4c9ef1478f)
 - [TxVM Slides](https://cyber.stanford.edu/sites/default/files/txvm_stanford_jan24.pdf)
 - [Plasma - MVP to General Computation](https://parseclabs.org/files/plasma-computation.pdf)
+- [EIP: EXECTX](https://github.com/ethereum/EIPs/issues/726)
 
 `Note: interesting how both TxVM and ParsecLabs are inspired by UTXO models`

@@ -51,5 +51,5 @@ of reverting `lastConsumedInEntryIndex` in the mainchain contract).
 
 ### Resources:
 - [Why is EVM-on-Plasma hard?](https://medium.com/@kelvinfichter/why-is-evm-on-plasma-hard-bf2d99c48df7)
-- Plasma EVM 2.0: state-enforceable construction
-- Plasma Leap - a State-Enabled Computing Model for Plasma
+- [Plasma EVM 2.0: state-enforceable construction](https://ethresear.ch/t/plasma-evm-2-0-state-enforceable-construction/3025)
+- [Plasma Leap - a State-Enabled Computing Model for Plasma](https://ethresear.ch/t/plasma-leap-a-state-enabled-computing-model-for-plasma/3539)

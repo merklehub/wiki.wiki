@@ -54,4 +54,5 @@ of reverting `lastConsumedInEntryIndex` in the mainchain contract).
 - [Plasma EVM 2.0: state-enforceable construction](https://ethresear.ch/t/plasma-evm-2-0-state-enforceable-construction/3025)
 - [Plasma Leap - a State-Enabled Computing Model for Plasma](https://ethresear.ch/t/plasma-leap-a-state-enabled-computing-model-for-plasma/3539)
 - [Introducing TxVM, the transaction virtual machine](https://blog.chain.com/introducing-txvm-the-transaction-virtual-machine-5e4c9ef1478f)
+- [TxVM Slides](https://cyber.stanford.edu/sites/default/files/txvm_stanford_jan24.pdf)
 

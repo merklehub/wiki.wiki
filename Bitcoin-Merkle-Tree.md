@@ -1,6 +1,5 @@
-#Bitcoin Merkle Tree
 
-##1. What's Merkle Tree in Bitcoin
+#1. What's Merkle Tree in Bitcoin
 
 #####Calculating the nodes in a merkle tree" shows the Merkle Root (HABCD) of a list of four transactions: Tx A, Tx B, Tx C, and Tx D: 
 ![](https://i.loli.net/2018/11/28/5bfe0689aee07.png)
@@ -10,7 +9,7 @@
 
 #####If HK leads to the correct Merkle root, then TK was in the transaction list. And the Merkle path, needed to verify Hk corresponds with the Merkle root, only contains 4 hashes in the above example. The Merkle path takes up much less space than storing all the transactions in a block. (In the example above: 4 hashes takes much less space than 16.) This is why SPV is lighter-weight. In this case N = 16, and 2*log2(16) = 5.55… is indeed less than 16.
 
-##2. Source code:
+#2. Source code:
     uint256 ComputeMerkleRoot(std::vector<uint256> hashes, bool* mutated) {
         bool mutation = false;
         while (hashes.size() > 1) {

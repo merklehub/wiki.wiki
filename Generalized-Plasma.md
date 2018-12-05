@@ -1,4 +1,4 @@
-# Generalised Plasma
+# Generalized Plasma
 
 This outline take basic ERC-20 contract for example, but will (TODO) try to
 model the concepts in a general way.
@@ -40,6 +40,9 @@ truncating the out-entry list upto the new top block number).
 Rollbacking sidechain blocks may cause consumed in-entries become unconsumed again (think
 of reverting `lastConsumedInEntryIndex` in the mainchain contract).
 
+## Transactions on Sidechain:
 
-Challenge:
+## Exit:
+
+## Challenge:
 - Anyone on side chain can initiate a challenge

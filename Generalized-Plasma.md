@@ -1,5 +1,7 @@
 # Generalized Plasma
 
+## tl;dr
+
 This outline take basic ERC-20 contract for example, but will (TODO) try to
 model the concepts in a general way.
 

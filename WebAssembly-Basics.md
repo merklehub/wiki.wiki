@@ -186,6 +186,7 @@ export two symbols, main and memory
 ### Metering in eWASM
 ##### Gas Prices
 In ewasm we will introduce sub-gas units so that each EVM1 opcode's transcompiled equivalent ewasm's gas cost is less then the original EM1 opcode's cost. The fee schedule for ewasm is yet to be specified.
+[gas official design doc](https://ewasm.readthedocs.io/en/mkdocs/determining_wasm_gas_costs/)
 
 ##### Metering
 the act of measuring execution cost in a deterministic way

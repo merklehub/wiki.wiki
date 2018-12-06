@@ -207,6 +207,107 @@ the act of measuring execution cost in a deterministic way
 
 ##### Metering injector
 a transformation tool inserting metering code to an ewasm contract
+```javascript
+const branching_ops = new Set(['end', 'br', 'br_table', 'br_if', 'if', 'else', 'return', 'loop'])
+cost_table = {
+  'op': cost
+}
+const code = [...opcodes]
+const segments = []
+let current_segment = []
+
+for (let op in code) {
+  current_segment.push(op)
+  if (branching_ops.has(op)) {
+    segments.push(current_segment)
+    current_segment = []
+  }
+}
+
+// Metering!
+metered_segments = segments.map(segment => {
+  let cost_of_segment = segment.reduce((sum, op) => {
+    return sum + cost_table[op]
+  }, 0)
+
+  return getMeterStatement(cost_of_segment).concat(segment)
+})
+
+metered_code = metered_segments.reduce(a, b => {
+  return a.concat(b)
+},[])
+```
+### Metering Code Injection Example
+###### Basic
+```lisp
+(module
+  (fun
+    i64.const 1 ;; +1
+    drop        ;; +1
+    end         ;; +1
+  )
+)
+This code can be transformed to
+```lisp
+(module
+  (type (func))
+  (type (func (param i64)))
+
+  (import "ethereum" "useGas" (func $meter (type 1)))
+  (func (type 0)
+    i64.const 5 ;; 3 +  2 the cost of metering  
+    call $meter
+    i64.const 1 
+    drop       
+    end       
+  )
+```
+###### Conditionals
+```lisp
+(module
+  (func $fac (param i64) (result i64)
+    (if i64
+      (i64.lt_s (get_local 0) (i64.const 1))
+      (then (i64.const 1))
+      (else
+        (i64.mul
+          (get_local 0)
+          (call $fac
+            (i64.sub
+              (get_local 0)
+              (i64.const 1)))))))
+  (export "fac" (func $fac)))
+```
+This code can be transformed to
+```lisp
+(module
+  (type $type0 (func (param i32) (result i32)))
+  (type $type1 (func (param i32)))
+  (import $meter "metering" "usegas"  (param i32))
+  (export "fac" $func1)
+  (func $func1 (param $var0 i32) (result i32)
+    i32.const 211
+    call $meter
+    get_local $var0
+    i32.const 1
+    i32.lt_s
+    if i32
+      i32.const 180
+      call $import0
+      i32.const 1
+    else
+      i32.const 420
+      call $meter
+      get_local $var0
+      get_local $var0
+      i32.const 1
+      i32.sub
+      call $func1
+      i32.mul
+    end
+  )
+)
+```
 [metering by branch](https://ewasm.readthedocs.io/en/mkdocs/metering/)
 
 ### Ethereum Environment Interface (EEI):

@@ -185,7 +185,11 @@ export two symbols, main and memory
 
 ### Metering in eWASM
 ##### Gas Prices
-In ewasm we will introduce sub-gas units so that each EVM1 opcode's transcompiled equivalent ewasm's gas cost is less then the original EM1 opcode's cost. The fee schedule for ewasm is yet to be specified.
+In ewasm we will introduce sub-gas units so that each EVM1 opcode's transcompiled equivalent ewasm's gas cost is less then the original EM1 opcode's cost. 
+
+##### Fee Schedule
+Fees are charged in three different ways: - running opcodes - expanding memory - calls to EEI methods
+[official doc](https://ewasm.readthedocs.io/en/mkdocs/fee_schedule/)
 
 ##### Gas vs. Particles
 The current gas handling fields do not offer the precision needed assuming that running WASM opcodes takes significantly less processing power compared to EVM1 opcodes.

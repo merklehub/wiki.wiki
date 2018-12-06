@@ -175,7 +175,8 @@ export two symbols, main and memory
 - memory: Memory space written by the EEI module
 
 ### Metering in eWASM
-(qbig:TODO)
+##### Gas Prices
+In ewasm we will introduce sub-gas units so that each EVM1 opcode's transcompiled equivalent ewasm's gas cost is less then the original EM1 opcode's cost. The fee schedule for ewasm is yet to be specified.
 
 ### Ethereum Environment Interface (EEI):
 EEI is an API for eWASM contracts to access Ethereum. 

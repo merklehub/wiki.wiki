@@ -187,6 +187,12 @@ export two symbols, main and memory
 ##### Gas Prices
 In ewasm we will introduce sub-gas units so that each EVM1 opcode's transcompiled equivalent ewasm's gas cost is less then the original EM1 opcode's cost. The fee schedule for ewasm is yet to be specified.
 
+##### Metering
+the act of measuring execution cost in a deterministic way
+
+##### Metering injector
+a transformation tool inserting metering code to an ewasm contract
+
 ### Ethereum Environment Interface (EEI):
 EEI is an API for eWASM contracts to access Ethereum. 
 It is implemented as a WebAssembly Module, imported in eWASM and used. 

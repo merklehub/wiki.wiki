@@ -174,6 +174,9 @@ export two symbols, main and memory
 - main: Functions executed by the VM
 - memory: Memory space written by the EEI module
 
+### Metering in eWASM
+(qbig:TODO)
+
 ### Ethereum Environment Interface (EEI):
 EEI is an API for eWASM contracts to access Ethereum. 
 It is implemented as a WebAssembly Module, imported in eWASM and used. 

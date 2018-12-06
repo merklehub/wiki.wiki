@@ -207,7 +207,8 @@ the act of measuring execution cost in a deterministic way
 
 ##### Metering injector
 a transformation tool inserting metering code to an ewasm contract
-[metering](https://ewasm.readthedocs.io/en/mkdocs/metering/)
+[metering by branch](https://ewasm.readthedocs.io/en/mkdocs/metering/)
+
 ### Ethereum Environment Interface (EEI):
 EEI is an API for eWASM contracts to access Ethereum. 
 It is implemented as a WebAssembly Module, imported in eWASM and used. 

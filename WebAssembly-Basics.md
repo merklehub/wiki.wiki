@@ -137,6 +137,15 @@ Running Rust Contracts on Kovan with WASM https://www.youtube.com/watch?v=Adcn-L
 
 
 #  eWASM(EVM 2.0)
+Goals of the ewasm project
+- To provide a specification of ewasm contract semantics and the Ethereum interface
+- To provide an EVM transcompiler, preferably as an ewasm contract
+- To provide a metering injector, preferably as an ewasm contract
+- To provide a VM implementation for executing ewasm contracts
+- To implement an ewasm backend in the Solidity compiler
+- To provide a library and instructions for writing contracts in Rust
+- To provide a library and instructions for writing contracts in C
+
 ![eWASM design](https://cdn-ak.f.st-hatena.com/images/fotolife/n/nrryuya/20180620/20180620153714.png)
 In short, Ethereum's Smart Contract execution mechanism is changed from：
 `a mechanism that executes the EVM code by EVM`

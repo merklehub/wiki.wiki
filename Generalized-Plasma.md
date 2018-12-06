@@ -42,12 +42,13 @@ truncating the out-entry list upto the new top block number).
 Rollbacking sidechain blocks may cause consumed in-entries become unconsumed again (think
 of reverting `lastConsumedInEntryIndex` in the mainchain contract).
 
-## Transactions on Sidechain:
+## How to make transactions on sidechain:
 
-## Exit:
+## How to exit from sidechain:
 
-## Challenge:
-- Anyone on side chain can initiate a challenge
+## How to challenge a exit:
+- Anyone on side chain can initiate a challenge?
+- What does a typical Merkle Proof look like?
 
 ### Resources & Prior works:
 - [Why is EVM-on-Plasma hard?](https://medium.com/@kelvinfichter/why-is-evm-on-plasma-hard-bf2d99c48df7)

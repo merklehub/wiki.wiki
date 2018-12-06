@@ -186,6 +186,16 @@ export two symbols, main and memory
 ### Metering in eWASM
 ##### Gas Prices
 In ewasm we will introduce sub-gas units so that each EVM1 opcode's transcompiled equivalent ewasm's gas cost is less then the original EM1 opcode's cost. The fee schedule for ewasm is yet to be specified.
+
+##### Gas vs. Particles
+The current gas handling fields do not offer the precision needed assuming that running WASM opcodes takes significantly less processing power compared to EVM1 opcodes.
+
+Rationale: EVM1 opcodes operate on 256-bits of data, while WASM opcodes are limited to at most 64-bits, which results in executing four instructions in the best case to match EVM1. Most arithmetic instructions in EVM1 cost 3 gas, which would amount to 0.75 gas for most 64-bit WASM instructions.
+
+Internally, ewasm gas measurements should be recorded in a 64 bit variable with 4 decimal digits precision. We call this particles. It is a minor implementation detail actually using integers and converting the below gas costs appropriately.
+
+When converting the particles count to Ethereum gas, it has to be divided by 10000 and has to be rounded up. If the result is less than 0, then it should equal to 1.
+
 [gas official design doc](https://ewasm.readthedocs.io/en/mkdocs/determining_wasm_gas_costs/)
 
 ##### Metering

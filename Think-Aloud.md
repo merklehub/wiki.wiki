@@ -35,8 +35,7 @@ struct InTrayEntry {
   // (0, 0) means never been consumed on the sidechain.
   consumedOnSidechainAtTx (uint64, uint64)
 
-  // ... other metadata specifying block ranges where it can be consumed
-  // by only sidechain or only mainchain.
+  // ... other constraints of consuming this entry like block range, caller address, etc.
 }
 ```
 
@@ -58,6 +57,21 @@ mainchain. For example, a `pendingDepositEntry` can be consumed by method `withd
 Newly produced `OutTrayEntry` must wait for a challenge period before they can be
 consumed. A successfull challenge against the block producing the entry (or an earlier
 block) occurs, the `OutTrayEntry` will rollbacked together with the blocks.
+
+```
+struct OutTrayEntry {
+  // ... data fields
+
+  // Whether it has been consumed.
+  consumed bool
+
+  // The mainchain block number at which this entry is produced.
+  producedOnMainchainAtBlock uint64
+
+  // The subchain block number and tx index at which this entry is produced.
+  producedOnSidechainAtTx (uint64, uint64)
+}
+```
 
 ### Subchain
 
@@ -125,7 +139,7 @@ has not been consumed, i.e.
 If true, updated `entry.consumedOnSidechainAtTx` to (1234, 1).
 Note that at this point Alice can still take the deposit back by canceling it.
 
-#### Phase 3
+#### Phase 3 - Challenge
 
 If the the new `stateMerkleRoot` turns out to be incorrect, anybody can challenge about it.
 The argument required to call the `challenge` method:
@@ -160,4 +174,68 @@ beyond this block will be considered unconsumed.
 
 ## How to make a withdrawal?
 
- `withdraw`, `sendWithdrawn`
+### Phase 1 - Generate the OutTrayEntry
+
+The user send a tx to the sidechain, calling the `withdraw` method.
+
+The operator will produce and submit a block confirming this tx. Again, here we assume
+the block contains only this tx for simplicity. Actually it may contain multiple txs.
+The block will be like
+
+```
+Block {
+  blockNumber: 5678
+  stateMerkleRoot: <the stateMerkleRoot of after executing the withdraws>
+  producedOutTrayEntries: [  (1 /*txIndex*/, withdrawEntry)  ]
+}
+```
+
+The `submitBlock` will generate `outTrayEntries` based on the block data and the current
+mainchain states.
+
+### Phase 2 - Challenge
+
+If it turns out that a block will not produce the OutTray entries as it declares (missing,
+extra, wrong entries), anyone can challenge about it.
+
+The argument required to call the `challenge` method:
+
+  1) The block number and the index of the tx that you want to challenge. The tx is the
+     one producing the missing, extra or wrong entry.
+
+  2) Similar to the deposit case, `root0` and `txInput` with the respective merkle proofs.
+
+  3) The merkle proof of the storage data that will be referenced when executing the tx.
+
+The `challenge` method will execute the tx, and produce an reference entry `e` (`e = null`
+means no entry is produced) and the index of `e` in the OutTray. Note that it will require
+that `root0` contains `nextOutTrayEntryIndex` in order to get the index of `e`. With this
+index the `challenge` method can locate the entry in the OutTray to check against.
+
+  a) If the challenger is claiming that no entry should be produced, the `challenge`
+     method will verify that `e` is null, and in the OutTray there is an (extra) entry
+     produced by the challenged tx.
+
+  b) If it is claiming that an wrong entry was produced, the `challenge` method will
+     compare `e` against the challenged tx.
+
+  c) If it is claiming that `e` is a missing entry, the `challenge` method will verify
+     that.
+
+**Known limitations:**
+  - In the discussion above, we are assuming that each tx can produce at most one output
+    entry. It should be not too hard to extend this.
+
+If the challenge is successful, the block (and any blocks come after) will be rollbacked,
+and `lastSubchainBlockNumber` will be decreased accordingly. OutTray entries produced by
+a block beyond the `lastSubchainBlockNumber` will be considered non-existing.
+
+### Phase 3 - Transfer the withdrawn fund out
+
+After the challenge period (measured by count of mainchain block), the user can call free
+external method `takeWithdraw(outTrayEntryIndex)` on the mainchain to consume the withdraw
+entry. The withdraw entry may contain constraints on who can consume it as well.
+
+### Phase 0
+
+What if the operator refuse or delay to confirm a withdraw tx on the sidechain?

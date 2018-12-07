@@ -174,7 +174,7 @@ beyond this block will be considered unconsumed.
 
 ## How to make a withdrawal?
 
-### Phase 1 - Generate the OutTrayEntry
+#### Phase 1 - Generate the OutTrayEntry
 
 The user send a tx to the sidechain, calling the `withdraw` method.
 
@@ -193,7 +193,7 @@ Block {
 The `submitBlock` will generate `outTrayEntries` based on the block data and the current
 mainchain states.
 
-### Phase 2 - Challenge
+#### Phase 2 - Challenge
 
 If it turns out that a block will not produce the OutTray entries as it declares (missing,
 extra, wrong entries), anyone can challenge about it.
@@ -230,12 +230,27 @@ If the challenge is successful, the block (and any blocks come after) will be ro
 and `lastSubchainBlockNumber` will be decreased accordingly. OutTray entries produced by
 a block beyond the `lastSubchainBlockNumber` will be considered non-existing.
 
-### Phase 3 - Transfer the withdrawn fund out
+#### Phase 3 - Transfer the withdrawn fund out
 
 After the challenge period (measured by count of mainchain block), the user can call free
 external method `takeWithdraw(outTrayEntryIndex)` on the mainchain to consume the withdraw
 entry. The withdraw entry may contain constraints on who can consume it as well.
 
-### Phase 0
+#### Phase 0 - Ensure a valid subchain tx will be confirmed within a bounded time
 
-What if the operator refuse or delay to confirm a withdraw tx on the sidechain?
+What if the operator refuse (or delay too much) to confirm a withdraw tx on the sidechain?
+
+The mainchain contract has a `pendingTxTray`. If the subchain is unresponsive, the user can
+send the subchain tx to the `pendingTxTray` on the mainchain (of course, needs to wrap it
+in a mainchain tx calling a `addPendingTx` method). The age of a tx in the `pendingTxTray`
+is the number of blocks that it has been stay on the mainchain (e.g. confirmation times).
+
+Once the age of a subchain tx has exceeded a threshold, anyone can produce and submit a
+subchain block containing it, i.e. play the role of the operator. This kind of user
+produced blocks are subject to challenge as well. In this way, we can make sure a (valid)
+pending subchain tx can get confirmed in a bounded time.
+
+**Question: How to avoid spamming?**
+
+We can penalize invalid tx makers. Should we penalize the one who put it on the
+`pendingTxTray` or the one submit a subchain block containing it, or both?

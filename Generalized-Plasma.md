@@ -17,6 +17,12 @@ model the concepts in a general way.
 - Anyone on side chain can initiate a challenge?
 - What does a typical Merkle Proof look like?
 
+## Faults and Mitigations (sad paths)
+- Block Withholding
+- Faulty Exits
+- Invalid child block
+
+
 ### Resources & Prior works:
 - [Why is EVM-on-Plasma hard?](https://medium.com/@kelvinfichter/why-is-evm-on-plasma-hard-bf2d99c48df7)
 - [Plasma EVM 2.0: state-enforceable construction](https://ethresear.ch/t/plasma-evm-2-0-state-enforceable-construction/3025)

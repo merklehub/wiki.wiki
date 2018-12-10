@@ -32,6 +32,7 @@ model the concepts in a general way.
 - [Plasma - MVP to General Computation](https://parseclabs.org/files/plasma-computation.pdf)
 - [EIP: EXECTX](https://github.com/ethereum/EIPs/issues/726)
 `Note: interesting how both TxVM and ParsecLabs are inspired by UTXO models`
+- [solEVM-enforcer](https://github.com/leapdao/solEVM-enforcer)
 - [Data Availability problem in implementing Plasma design](https://medium.com/onther-tech/data-availability-problem-in-implementing-plasma-design-6e23df1a147f)
 - [A note on data availability and erasure coding](https://github.com/ethereum/research/wiki/A-note-on-data-availability-and-erasure-coding)
 - [Fraud Proofs: Maximising Light Client Security and Scaling Blockchains with Dishonest](https://arxiv.org/pdf/1809.09044.pdf)

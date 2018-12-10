@@ -25,6 +25,7 @@ model the concepts in a general way.
 
 ### Resources & Prior works:
 - [Why is EVM-on-Plasma hard?](https://medium.com/@kelvinfichter/why-is-evm-on-plasma-hard-bf2d99c48df7)
+- [Why Smart Contracts are NOT feasible on Plasma](https://ethresear.ch/t/why-smart-contracts-are-not-feasible-on-plasma/2598)
 - [Plasma EVM 2.0: state-enforceable construction](https://ethresear.ch/t/plasma-evm-2-0-state-enforceable-construction/3025)
 - [Plasma Leap - a State-Enabled Computing Model for Plasma](https://ethresear.ch/t/plasma-leap-a-state-enabled-computing-model-for-plasma/3539)
 - [Introducing TxVM, the transaction virtual machine](https://blog.chain.com/introducing-txvm-the-transaction-virtual-machine-5e4c9ef1478f)

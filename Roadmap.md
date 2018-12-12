@@ -21,7 +21,7 @@
     1. inclusion 
     2. exclusion 
     3. valid state transition（TODO）
-  - Ethereum Transition 在主链中的执行过程（TODO）
+  - Ethereum Transaction 在主链中的执行过程（TODO）
 
 ## 2. 中期 (实现merklehub 的标准和mvp实现 2~3周):
 ！！假设第一阶段顺利（trustless centralized solution for DA problem）

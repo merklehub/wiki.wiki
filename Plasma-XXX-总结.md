@@ -24,6 +24,10 @@
 
 2. No assumption about DA problem (NO merklehub like third party)
   - [Why is EVM-on-Plasma hard?](https://medium.com/@kelvinfichter/why-is-evm-on-plasma-hard-bf2d99c48df7)
+    - Hard to answer:
+      - What specific "state" is being exited? A variable, coin, token?
+      - Who owns or who has the authority to initiate an exit? (eg. multisig wallet)
+      - How to validate/challenge an exit? would an irrelevant state change, make my exit invalid?
   - [Why Smart Contracts are NOT feasible on Plasma](https://ethresear.ch/t/why-smart-contracts-are-not-feasible-on-plasma/2598)
 
 3. Motivation:

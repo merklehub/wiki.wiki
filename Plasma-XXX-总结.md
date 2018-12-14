@@ -27,5 +27,9 @@
   - [Why Smart Contracts are NOT feasible on Plasma](https://ethresear.ch/t/why-smart-contracts-are-not-feasible-on-plasma/2598)
 
 3. Motivation:
-  - workaround the challenges of Exit/Challenge, in the context of ambiguous ownership of state in smart contract
+  - workaround the challenges of Exit/Challenge, in the context of ambiguous ownership of state in a smart contract
+
+Similar Idea:
+- [TxVM Slides](https://cyber.stanford.edu/sites/default/files/txvm_stanford_jan24.pdf)
+- [Plasma - MVP to General Computation](https://parseclabs.org/files/plasma-computation.pdf)
 

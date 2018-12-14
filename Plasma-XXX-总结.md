@@ -7,7 +7,7 @@
 - [ ] Plasma Prime
 - [ ] Plasmabits
 - [ ] Plasma EVM 2.0
-- [ ] Plasma Leap
+- [x] Plasma Leap
 
 ## Plasma Leap
 1. Based on Plasma MVP

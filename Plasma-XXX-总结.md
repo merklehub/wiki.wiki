@@ -24,14 +24,20 @@
 
 2. No assumption about DA problem (NO merklehub like third party)
   - [Why is EVM-on-Plasma hard?](https://medium.com/@kelvinfichter/why-is-evm-on-plasma-hard-bf2d99c48df7)
+  - [Why Smart Contracts are NOT feasible on Plasma](https://ethresear.ch/t/why-smart-contracts-are-not-feasible-on-plasma/2598)
+    - "efficient exit game that works for all smart contracts is tricky"
     - Hard to answer:
       - What specific "state" is being exited? A variable, coin, token?
       - Who owns or who has the authority to initiate an exit? (eg. multisig wallet)
-      - How to validate/challenge an exit? would an irrelevant state change, make my exit invalid?
-  - [Why Smart Contracts are NOT feasible on Plasma](https://ethresear.ch/t/why-smart-contracts-are-not-feasible-on-plasma/2598)
+      - How to challenge an exit? would an irrelevant state change, make my exit invalid?
+      - How to validate a Tx? how to "EXECTX"
 
 3. Motivation:
   - workaround the challenges of Exit/Challenge, in the context of ambiguous ownership of state in a smart contract
+  - **Tradeoffs are necessary** to make smart contract state self-contained one way or another (plasma within plasma?):
+    - Drop state completely? like bitcoin
+    - Drop custody? All contract would be 0x DEX
+    - 
 
 Similar Ideas to use UTXOs construct to make smart contract state self-contained with clear isolation:
 - [TxVM Slides](https://cyber.stanford.edu/sites/default/files/txvm_stanford_jan24.pdf)

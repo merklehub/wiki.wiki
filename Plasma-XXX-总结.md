@@ -37,7 +37,7 @@
   - **Tradeoffs are necessary** to make smart contract state self-contained one way or another (plasma within plasma?):
     - Drop state completely? like bitcoin
     - Drop custody? All contract would be 0x DEX
-    - Notarize the youngest block? “Knowing the youngest available block would make the first exit game in the example feasible. This could be done with a bonded set of notaries that vote on the availability of blocks using crypto-economic aggregate signatures. (Note: This is out of scope of Plasma, more similar in design to sharding.) The security assumptions of funds held in smart contracts would not be the same as for other UTXO’s on the Plasma chain. While funds held directly would be as secure as on the main network, contract funds would only be secured up to the deposit size of the notaries.”
+    - Notarize the youngest block? `Knowing the youngest available block would make the first exit game in the example feasible. This could be done with a bonded set of notaries that vote on the availability of blocks using crypto-economic aggregate signatures. (Note: This is out of scope of Plasma, more similar in design to sharding.) The security assumptions of funds held in smart contracts would not be the same as for other UTXO’s on the Plasma chain. While funds held directly would be as secure as on the main network, contract funds would only be secured up to the deposit size of the notaries.`
     - write all contract as zkSNARKS-circuit? (Zihan could explain? )
 
 Similar Ideas to use UTXOs construct to make smart contract state self-contained with clear isolation:

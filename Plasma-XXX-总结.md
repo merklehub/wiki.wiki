@@ -29,7 +29,7 @@
 3. Motivation:
   - workaround the challenges of Exit/Challenge, in the context of ambiguous ownership of state in a smart contract
 
-Similar Idea:
+Similar Ideas to use UTXOs construct to make smart contract state self-contained with clear isolation:
 - [TxVM Slides](https://cyber.stanford.edu/sites/default/files/txvm_stanford_jan24.pdf)
 - [Plasma - MVP to General Computation](https://parseclabs.org/files/plasma-computation.pdf)
 

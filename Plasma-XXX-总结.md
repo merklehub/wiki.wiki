@@ -14,8 +14,13 @@
 - MVP: Single Operator(PoA), UTXOs
 - Plasma Leap adds constraints to Smart Contract on Plasma Sidechains: "Spending Condition" + "Storage Token" inspired by [Pay 2 Scripthash in Bitcoin](https://www.youtube.com/watch?v=ci1jFDRPoCw)
 
-  - Scripts use cases: `<sig> <pubKey> OP_DUP OP_HASH160 <pubKeyHash?> OP_EQUALVERIFY OP_CHECKSIG`
-    - "Redeem a previous Tx by signing with correct pubkey(the 'condition')"
+- Bitcoin Scripts
+  - No "world state", self-contained, not turing complete
+  - Scripts use cases: Signature Check, MULTISIGN, Pay-to-Script-Hash, proof-of-burn(OP_RETURN)
+    - "Signature Check: Redeem a previous Tx by signing with correct pubkey(the 'condition')"
+      - first, sender send transaction with a script; then, receiver redeem the coin by meeting certain conditions
+      - `<receiver_sig> <receiver_pubKey> | OP_DUP OP_HASH160 <pubKeyHash?> OP_EQUALVERIFY OP_CHECKSIG`
+    - Pay-to-Script-Hash: "sender specify a hash of the redemption script", receiver will:1. provide script that match the hash, 2. the script would get executed.
 
 2. No assumption about DA problem (NO merklehub like third party)
 - [Why is EVM-on-Plasma hard?](https://medium.com/@kelvinfichter/why-is-evm-on-plasma-hard-bf2d99c48df7)
